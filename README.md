@@ -1,168 +1,67 @@
-🌍 GlobalWeather AI Agent
-__________________________________________________________________________________________________________________________
-An intelligent, interactive CLI-based AI weather agent that provides real-time weather conditions and 7-day weather forecasts for any location worldwide.
+# AEGIS-AI — Global Weather & Travel Intelligence Agent
 
-GlobalWeather uses an autonomous-style PLAN → ACTION → OBSERVATION → OUTPUT reasoning loop to understand user queries, identify the required weather information, execute weather API tools, observe the results, and generate natural-language responses.
----------------------------------------------------------------------------------------------------------------------------
-Powered by Groq LLM inference and Open-Meteo APIs, the project delivers fast weather insights without requiring a paid weather API subscription.
-----------------------------------------------------------------------------------------------------------------------------
-✨ Key Features:
+A full-stack AI weather & travel assistant powered by **native Groq/OpenAI tool calling**, an **MCP (Model Context Protocol) server**, **Express + SSE streaming**, a **React 18 UI**, and **SQLite (`node:sqlite`) persistence** with automated severe-weather alerts.
 
-1) Worldwide Location Support: Search for weather information for cities, towns, and locations across the globe.
-2) Real-Time Weather Information: Get current temperature, feels-like temperature, humidity, wind speed, and weather conditions.
-3) 7-Day Weather Forecast: Retrieve daily minimum and maximum temperatures, weather conditions, and precipitation probability.
-4) AI Agent Architecture: Implements a structured PLAN → ACTION → OBSERVATION → OUTPUT execution loop.
-5) Tool-Based Execution: The AI agent dynamically decides when to call the weather tool based on the user's query.
-6) Fast AI Inference: Uses Groq's high-speed inference infrastructure.
-7) Execution Safety: Includes a maximum-step limit of 10 iterations to prevent infinite agent loops.
-8) Interactive CLI: Communicate with the weather agent through a simple command-line interface.
-9) Cost-Effective APIs: Uses Open-Meteo's free weather and geocoding services without requiring a paid weather API key.
---------------------------------------------------------------------------------------------------------------------------
-🛠️ Tech Stack:
+## Architecture
 
-Layer
-
-Technology
-
-Purpose
-
-Runtime
-
-Node.js
-
-JavaScript runtime environment
-
-Language
-
-JavaScript (ES Modules)
-
-Application development
-
-AI Model
-
-openai/gpt-oss-120b
-
-Understanding queries and agent reasoning
-
-AI Inference
-
-Groq API
-
-Fast LLM inference
-
-AI SDK
-
-OpenAI Node.js SDK
-
-Communicating with Groq
-
-Weather API
-
-Open-Meteo Forecast API
-
-Fetching current and forecast weather
-
-Geocoding API
-
-Open-Meteo Geocoding API
-
-Converting locations into coordinates
-
-CLI Interface
-
-readline-sync
-
-Interactive command-line input
-
-Environment Management
-
-dotenv
-
-Managing environment variables
-----------------------------------------------------------------------------------------------------------------------
-
-🧠 How It Works
-
-GlobalWeather follows a structured AI agent execution architecture.
-
-Agent Workflow
-
-1. PLAN
-
-Understands the user's natural-language weather query.
-
-Determines which information is required.
-
-Decides whether the weather tool needs to be executed.
-
-2. ACTION
-
-Calls the appropriate weather tool.
-
-Resolves the requested location into geographical coordinates.
-
-Fetches weather information using Open-Meteo APIs.
-
-3. OBSERVATION
-
-Receives the weather API response.
-
-Processes the returned structured JSON data.
-
-Provides the observations back to the AI model.
-
-4. OUTPUT
-
-Generates a clear, user-friendly response.
-
-Presents the requested weather information in natural language.
-
-Architecture Flow:
-
-        USER QUERY
-             |
-             v
-       AI AGENT (Groq)
-             |
-             v
-           PLAN
-             |
-             v
-          ACTION
-             |
-             v
-      WEATHER TOOL
-             |
-       +-----+------+
-       |            |
-       v            v
-   GEOCODING    WEATHER API
-       |            |
-       +-----+------+
-             |
-             v
-        OBSERVATION
-             |
-             v
-        AI PROCESSING
-             |
-             v
-           OUTPUT
-             |
-             v
-      USER RESPONSE
------------------------------------------------------------------------------------------------------------------------
-📂 Project Structure
-
+```text
 GlobalWeather/
-│
-├── index.js          # Main application and AI agent execution loop
-│                     # Groq integration and weather tool implementation
-│
-├── package.json      # Project metadata and dependencies
-│
-├── .env.example      # Environment variable template
-│
-├── .gitignore        # Excludes sensitive and unnecessary files
-│
-└── README.md         # Project documentation
+├── agent/
+│   └── aegisAgent.js         # Native tool-calling loop with SSE token streaming
+├── tools/
+│   ├── registry.js           # Single Zod-backed tool registry (OpenAI + MCP schemas)
+│   ├── weather.js            # Live weather & 7-day forecast (Open-Meteo)
+│   ├── airQuality.js         # US/EU AQI, PM2.5, PM10, O3, NO2, CO, UV index
+│   ├── localTime.js          # Local date/time, UTC offset, period of day
+│   ├── travelPlanner.js      # 1–7 day travel outlook & tailored packing checklist
+│   ├── compareLocations.js   # Side-by-side comparison for 2–4 cities
+│   ├── geocoding.js          # City + region/country geocoding
+│   ├── weatherCodes.js       # WMO weather codes & severe advisory evaluator
+│   └── http.js               # Shared fetch + timeout helper
+├── mcp/
+│   └── server.js             # Stdio MCP server exposing all 5 tools
+├── db/
+│   └── store.js              # Built-in node:sqlite store (favorites, history, alerts)
+├── services/
+│   └── alerts.js             # Severe-weather alert evaluator & background scanner
+├── public/                   # HTML + CSS + React 18 frontend (SSE streaming)
+├── test/                     # Unit & integration tests (node --test)
+├── server.js                 # Express API & SSE streaming server
+├── index.js                  # Interactive CLI entrypoint
+└── render.yaml               # Render deployment blueprint
+```
+
+## Setup & Commands
+
+1. Copy `.env.example` to `.env` and set `GROQ_API_KEY`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Install dependencies (Node.js >= 22 required, tested on Node 24):
+   ```bash
+   npm install
+   ```
+3. Run the Web UI (http://localhost:3000):
+   ```bash
+   npm run web
+   ```
+4. Or run the interactive CLI:
+   ```bash
+   npm start
+   ```
+5. Or run the MCP server over stdio:
+   ```bash
+   npm run mcp
+   ```
+6. Run unit tests:
+   ```bash
+   npm test
+   ```
+
+## Deploying to Render
+
+This repo includes [render.yaml](render.yaml) configured for a single Node web service:
+1. Push this repository to GitHub.
+2. In Render, choose **New + -> Blueprint** and connect the repository (or create a Web Service with `npm install` and `npm run web`).
+3. Set the secret environment variable `GROQ_API_KEY` in the Render dashboard.
+4. Render verifies health at `/api/health` and serves the React dashboard + SSE chat API from `/`.

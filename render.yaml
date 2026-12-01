@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aegis-ai-global-weather
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run web
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: DB_PATH
+        value: /tmp/aegis.sqlite

@@ -1,0 +1,34 @@
+{
+  "name": "aegis-ai-global-weather",
+  "version": "1.0.0",
+  "description": "AEGIS-AI: Multi-tool global weather & travel AI agent with native tool calling, MCP server, React SSE Web UI, and SQLite alerts.",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "web": "node server.js",
+    "mcp": "node mcp/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "ai-agent",
+    "weather",
+    "mcp",
+    "groq",
+    "react",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "openai": "^7.65.0",
+    "readline-sync": "^1.4.10",
+    "zod": "^4.6.7"
+  }
+}
