@@ -31,37 +31,5 @@ GlobalWeather/
 └── render.yaml               # Render deployment blueprint
 ```
 
-## Setup & Commands
 
-1. Copy `.env.example` to `.env` and set `GROQ_API_KEY`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Install dependencies (Node.js >= 22 required, tested on Node 24):
-   ```bash
-   npm install
-   ```
-3. Run the Web UI (http://localhost:3000):
-   ```bash
-   npm run web
-   ```
-4. Or run the interactive CLI:
-   ```bash
-   npm start
-   ```
-5. Or run the MCP server over stdio:
-   ```bash
-   npm run mcp
-   ```
-6. Run unit tests:
-   ```bash
-   npm test
-   ```
 
-## Deploying to Render
-
-This repo includes [render.yaml](render.yaml) configured for a single Node web service:
-1. Push this repository to GitHub.
-2. In Render, choose **New + -> Blueprint** and connect the repository (or create a Web Service with `npm install` and `npm run web`).
-3. Set the secret environment variable `GROQ_API_KEY` in the Render dashboard.
-4. Render verifies health at `/api/health` and serves the React dashboard + SSE chat API from `/`.
