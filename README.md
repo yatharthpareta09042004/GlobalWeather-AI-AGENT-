@@ -4,7 +4,6 @@ A full-stack AI weather & travel assistant powered by **native Groq/OpenAI tool 
 
 ## Architecture
 
-```text
 GlobalWeather/
 ├── agent/
 │   └── aegisAgent.js         # Native tool-calling loop with SSE token streaming
@@ -31,5 +30,6 @@ GlobalWeather/
 └── render.yaml               # Render deployment blueprint
 ```
 
+<img width="959" height="502" alt="Screenshot 2026-12-03 223510" src="https://github.com/user-attachments/assets/a9f4b46d-07dd-4bf6-979c-957b8b19921a" />
 
 
