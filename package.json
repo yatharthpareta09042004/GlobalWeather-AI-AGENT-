@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node index.js",
     "web": "node server.js",
-    "mcp": "node src/server.js",
+    "mcp": "node mcp/server.js",
     "test": "node --test test/*.test.js"
   },
   "keywords": [

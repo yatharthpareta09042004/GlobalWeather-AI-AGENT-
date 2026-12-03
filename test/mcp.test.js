@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createWeatherMcpServer } from '../src/server.js';
+import { createWeatherMcpServer } from '../mcp/server.js';
 import { TOOL_DEFINITIONS } from '../tools/registry.js';
 
 function createMockFetch() {
