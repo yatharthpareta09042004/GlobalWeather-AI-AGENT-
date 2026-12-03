@@ -28,8 +28,6 @@ GlobalWeather/
 ├── server.js                 # Express API & SSE streaming server
 ├── index.js                  # Interactive CLI entrypoint
 └── render.yaml               # Render deployment blueprint
-```
 
-<img width="959" height="502" alt="Screenshot 2026-12-03 223510" src="https://github.com/user-attachments/assets/a9f4b46d-07dd-4bf6-979c-957b8b19921a" />
 
 
